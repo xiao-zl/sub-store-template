@@ -369,6 +369,8 @@ config.inbounds = config.inbounds || [];
 for (const inbound of config.inbounds) {
   if (inbound.type !== "tun") continue;
 
+  inbound.mtu = 1280;
+
   if (inbound.platform?.http_proxy) {
     inbound.platform.http_proxy.enabled = false;
   }
